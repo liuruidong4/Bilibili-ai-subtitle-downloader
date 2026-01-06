@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "BiliSubGet - B站字幕提取",
+  "version": "1.0",
+  "description": "自动提取B站视频字幕（包含AI字幕），支持直接下载 SRT/TXT。",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://*.bilibili.com/*",
+    "*://*.hdslb.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "下载B站字幕"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://www.bilibili.com/video/*", "*://www.bilibili.com/list/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["inject.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
